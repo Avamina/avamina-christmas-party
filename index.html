@@ -254,20 +254,31 @@ select option{color:#6E100B;background:#FFF6E4}
 })();
 </script>
 
-<audio id="christmasMusic" autoplay loop playsinline>
+<audio id="christmasMusic" autoplay loop playsinline preload="auto">
   <source src="./christmas-music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
   const music = document.getElementById("christmasMusic");
+
   music.volume = 0.5;
 
-  window.addEventListener("load", function () {
-    music.play().catch(function (error) {
-      console.log("Autoplay was blocked by the browser:", error);
-    });
-  });
+  // محاولة التشغيل عند فتح الموقع
+  function playMusic() {
+    if (music.paused) {
+      music.play().catch(function(error) {
+        console.log("Waiting for user interaction to play music.");
+      });
+    }
+  }
+
+  window.addEventListener("load", playMusic);
+
+  // إعادة المحاولة بعد أول تفاعل من الزائر
+  document.addEventListener("click", playMusic, { once: true });
+  document.addEventListener("touchstart", playMusic, { once: true });
 </script>
+
 
 </body>
   
