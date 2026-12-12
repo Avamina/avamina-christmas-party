@@ -254,21 +254,22 @@ select option{color:#6E100B;background:#FFF6E4}
 })();
 </script>
 
-<audio id="christmasMusic" autoplay loop preload="auto">
-  <source src="christmas-music.mp3" type="audio/mpeg">
+
+<audio id="christmasMusic" autoplay loop playsinline>
+  <source src="./christmas-music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
   const music = document.getElementById("christmasMusic");
-
   music.volume = 0.5;
 
-  music.play().catch(() => {
-    document.addEventListener("click", () => {
-      music.play();
-    }, { once: true });
+  window.addEventListener("load", () => {
+    music.play().catch(error => {
+      console.log("Browser blocked autoplay:", error);
+    });
   });
 </script>
 
 </body>
+  
 </html>
