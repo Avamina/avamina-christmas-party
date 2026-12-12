@@ -254,55 +254,32 @@ select option{color:#6E100B;background:#FFF6E4}
 })();
 </script>
 
+<
 <audio id="christmasMusic" autoplay loop playsinline preload="auto">
   <source src="./christmas-music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
-(function () {
-  var music = document.getElementById("christmasMusic");
-  if (!music) return;
+  const music = document.getElementById("christmasMusic");
 
   music.volume = 0.5;
 
-  // نحاول التشغيل فور تحميل الصفحة، ثم مرة أخرى بعد اكتمال التحميل.
-  function tryPlayMusic() {
-    var playPromise = music.play();
-
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(function () {
-        // بمجرد نجاح التشغيل، لا نحتاج إلى انتظار تفاعل آخر.
-        removeInteractionListeners();
-      }).catch(function () {
-        // المتصفح منع التشغيل التلقائي؛ سنعيد المحاولة عند أول تفاعل.
+  // محاولة التشغيل عند فتح الموقع
+  function playMusic() {
+    if (music.paused) {
+      music.play().catch(function(error) {
+        console.log("Waiting for user interaction to play music.");
       });
     }
   }
 
-  function onFirstInteraction() {
-    tryPlayMusic();
-  }
+  window.addEventListener("load", playMusic);
 
-  function removeInteractionListeners() {
-    document.removeEventListener("pointerdown", onFirstInteraction);
-    document.removeEventListener("touchstart", onFirstInteraction);
-    document.removeEventListener("click", onFirstInteraction);
-    document.removeEventListener("keydown", onFirstInteraction);
-  }
-
-  // نضيف مستمعات التفاعل قبل محاولة التشغيل، حتى لا نفوّت أول لمسة.
-  document.addEventListener("pointerdown", onFirstInteraction);
-  document.addEventListener("touchstart", onFirstInteraction);
-  document.addEventListener("click", onFirstInteraction);
-  document.addEventListener("keydown", onFirstInteraction);
-
-  // محاولة التشغيل عند فتح الصفحة.
-  tryPlayMusic();
-
-  // محاولة إضافية بعد اكتمال تحميل الصفحة وكل الملفات.
-  window.addEventListener("load", tryPlayMusic);
-})();
+  // إعادة المحاولة بعد أول تفاعل من الزائر
+  document.addEventListener("click", playMusic, { once: true });
+  document.addEventListener("touchstart", playMusic, { once: true });
 </script>
+
 
 </body>
   
